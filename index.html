@@ -20,12 +20,12 @@
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        plumDark: '#3b1d5a',
-                        plumMuted: '#5e3d82',
+                        plumDark: '#2d144a',
+                        plumMuted: '#5b2d90',
                         lilacBorder: '#9b72cf',
                         violetGlow: '#7c3aed',
                         lavender: '#b388eb',
-                        roseSoft: '#e05780',
+                        roseSoft: '#db2777',
                     },
                     animation: {
                         'float': 'float 6s ease-in-out infinite',
@@ -44,8 +44,8 @@
     <style>
         /* Base & Soft Pastel Lilac Gradient (Light Mode) */
         body {
-            background: radial-gradient(circle at 50% 0%, #f5eeff 0%, #e7d6fd 48%, #d8c0fb 100%);
-            color: #3b1d5a;
+            background: radial-gradient(circle at 50% 0%, #efe4ff 0%, #dec6ff 48%, #d2b2fa 100%);
+            color: #2d144a;
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
             min-height: 100vh;
@@ -80,20 +80,20 @@
 
         /* Frosted Lilac Glassmorphism Styles */
         .glass-card {
-            background: rgba(229, 212, 255, 0.52);
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.10) 0%, rgba(255, 255, 255, 0.35) 100%);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(155, 114, 207, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.55);
             box-shadow:
                 0 16px 40px rgba(107, 33, 168, 0.12),
                 inset 0 1px 0 rgba(255, 255, 255, 0.55);
         }
 
         .glass-mini {
-            background: rgba(229, 212, 255, 0.46);
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.10) 0%, rgba(255, 255, 255, 0.35) 100%);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(155, 114, 207, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.55);
             box-shadow: 0 8px 24px rgba(107, 33, 168, 0.08);
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                         border-color 0.35s ease,
@@ -104,7 +104,7 @@
         .glass-mini:hover, .glass-mini:active {
             transform: translateY(-4px);
             border-color: rgba(124, 58, 237, 0.55);
-            background: rgba(229, 212, 255, 0.68);
+            background: rgba(255, 255, 255, 0.45);
             box-shadow: 0 12px 28px rgba(124, 58, 237, 0.18);
         }
 
@@ -334,10 +334,10 @@
                     <button id="btn-cute" type="button" class="glass-mini text-plumDark hover:text-[#6b21a8] text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer">
                         lucu banget sih
                     </button>
-                    <button id="btn-cheer" type="button" class="glass-mini text-plumDark hover:text-[#6b21a8] text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer">
-                        semangat 2027!
-                    </button>
                 </div>
+
+                <!-- Teks Balasan Interaktif -->
+                <p id="reaction-reply" class="text-xs sm:text-sm text-[#5b2d90] font-medium min-h-[1.5rem] transition-opacity duration-500 opacity-0 mt-3 mb-5"></p>
 
                 <!-- Teks Balasan Interaktif -->
                 <p id="reaction-reply" class="text-xs sm:text-sm text-[#7c3aed] font-medium min-h-[1.5rem] transition-opacity duration-500 opacity-0 mt-3 mb-5"></p>
@@ -445,12 +445,12 @@
 
         // Palet warna kembang api yang kontras & manis di atas latar ungu muda
         const fireworkColors = [
-            '#7c3aed', // ungu royal
-            '#a855f7', // orchid
-            '#c026d3', // magenta lembut
-            '#e05780', // dusty rose
-            '#d97706', // emas hangat
-            '#ffffff'  // sparkle putih lembut
+            '#6d28d9',
+            '#7e22ce',
+            '#a855f7',
+            '#db2777',
+            '#f59e0b',
+            '#ffffff'
         ];
 
         let stars = [];
@@ -727,7 +727,6 @@
 
         const btnThanks = document.getElementById('btn-thanks');
         const btnCute = document.getElementById('btn-cute');
-        const btnCheer = document.getElementById('btn-cheer');
         const reactionReply = document.getElementById('reaction-reply');
         const burstMoreBtn = document.getElementById('burst-more-btn');
 
@@ -772,20 +771,14 @@
         btnThanks.addEventListener('click', () => {
             playSparkleChime([587.33, 739.99, 880, 1174.66]);
             grandSalvo(4);
-            showReply('sama-sama yaa, makasih udah mau baca sampai bawah.');
+            showReply('samaasaamaa cantikk, makaacii yaaw sudaa bacaa sampee akhirr, hehehehe.');
         });
 
         btnCute.addEventListener('click', () => {
             playSparkleChime([523.25, 659.25, 783.99, 1046.5]);
             grandSalvo(5);
             spawnFloatingHearts(14);
-            showReply('hehe syukur deh kalau suka, berarti nggak sia-sia bikinnya.');
-        });
-
-        btnCheer.addEventListener('click', () => {
-            playSparkleChime([659.25, 783.99, 987.77, 1318.5]);
-            grandSalvo(5);
-            showReply('siap! kamu juga semangat terus ya di 2027.');
+            showReply('ehehhe syukurr dehh kaloo kamuu sukakk, lovee youu.');
         });
 
         burstMoreBtn.addEventListener('click', () => {
