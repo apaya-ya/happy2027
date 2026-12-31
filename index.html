@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,14 +20,12 @@
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        night1: '#090412',
-                        night2: '#150926',
-                        night3: '#24103e',
-                        violetGlow: '#9d4edd',
-                        lavender: '#c77dff',
-                        lavenderSoft: '#e0aaff',
-                        roseGold: '#f3c6cf',
-                        warmWhite: '#faf5ff',
+                        plumDark: '#3b1d5a',
+                        plumMuted: '#5e3d82',
+                        lilacBorder: '#9b72cf',
+                        violetGlow: '#7c3aed',
+                        lavender: '#b388eb',
+                        roseSoft: '#e05780',
                     },
                     animation: {
                         'float': 'float 6s ease-in-out infinite',
@@ -44,10 +42,10 @@
     </script>
 
     <style>
-        /* Base & Midnight Purple Gradient */
+        /* Base & Soft Pastel Lilac Gradient (Light Mode) */
         body {
-            background: radial-gradient(circle at 50% 0%, #180b2e 0%, #110722 52%, #090512 100%);
-            color: #faf5ff;
+            background: radial-gradient(circle at 50% 0%, #f5eeff 0%, #e7d6fd 48%, #d8c0fb 100%);
+            color: #3b1d5a;
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
             min-height: 100vh;
@@ -64,68 +62,66 @@
             pointer-events: auto;
         }
 
-        /* Glow Typography */
+        /* Glow Typography untuk Light Mode Pastel */
         .glow-text {
             text-shadow:
-                0 0 18px rgba(199, 125, 255, 0.55),
-                0 0 42px rgba(157, 78, 221, 0.35),
-                0 0 70px rgba(36, 16, 62, 0.4);
+                0 4px 20px rgba(147, 51, 234, 0.25),
+                0 2px 6px rgba(107, 33, 168, 0.14);
         }
 
         .glow-rose {
-            text-shadow: 0 0 16px rgba(243, 198, 207, 0.4);
+            text-shadow: 0 2px 12px rgba(224, 87, 128, 0.25);
         }
 
-        /* Glassmorphism Styles */
+        /* Emoji drop-shadow agar hati putih (🤍) tetap jelas di atas kartu lilac */
+        .white-heart-shadow {
+            filter: drop-shadow(0 1px 2px rgba(91, 33, 182, 0.45));
+        }
+
+        /* Frosted Lilac Glassmorphism Styles */
         .glass-card {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(224, 170, 255, 0.24);
+            background: rgba(229, 212, 255, 0.52);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(155, 114, 207, 0.35);
             box-shadow:
-                0 20px 50px rgba(9, 4, 18, 0.65),
-                inset 0 0 24px rgba(157, 78, 221, 0.12);
+                0 16px 40px rgba(107, 33, 168, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.55);
         }
 
         .glass-mini {
-            background: rgba(255, 255, 255, 0.055);
+            background: rgba(229, 212, 255, 0.46);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(199, 125, 255, 0.2);
+            border: 1px solid rgba(155, 114, 207, 0.32);
+            box-shadow: 0 8px 24px rgba(107, 33, 168, 0.08);
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                         border-color 0.35s ease,
-                        box-shadow 0.35s ease;
+                        box-shadow 0.35s ease,
+                        background-color 0.35s ease;
         }
 
         .glass-mini:hover, .glass-mini:active {
             transform: translateY(-4px);
-            border-color: rgba(243, 198, 207, 0.45);
-            box-shadow: 0 12px 30px rgba(157, 78, 221, 0.25);
-        }
-
-        /* Countdown Box */
-        .countdown-box {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(199, 125, 255, 0.28);
-            box-shadow: 0 0 22px rgba(157, 78, 221, 0.18);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            border-color: rgba(124, 58, 237, 0.55);
+            background: rgba(229, 212, 255, 0.68);
+            box-shadow: 0 12px 28px rgba(124, 58, 237, 0.18);
         }
 
         /* Primary CTA Button */
         .btn-magic {
-            background: linear-gradient(135deg, #7b2cbf 0%, #9d4edd 52%, #c77dff 100%);
+            background: linear-gradient(135deg, #a875e8 0%, #9056d6 55%, #7c3aed 100%);
             box-shadow:
-                0 0 26px rgba(157, 78, 221, 0.5),
-                inset 0 1px 1px rgba(255, 255, 255, 0.42);
+                0 10px 24px rgba(124, 58, 237, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
             transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .btn-magic:hover {
             transform: translateY(-2px) scale(1.03);
             box-shadow:
-                0 0 38px rgba(199, 125, 255, 0.72),
-                0 0 16px rgba(243, 198, 207, 0.45);
+                0 14px 32px rgba(124, 58, 237, 0.45),
+                0 0 16px rgba(168, 117, 232, 0.35);
         }
 
         .btn-magic:active {
@@ -166,17 +162,17 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #090412;
+            background: #f1e6ff;
         }
         ::-webkit-scrollbar-thumb {
-            background: #7b2cbf;
+            background: #b388eb;
             border-radius: 10px;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-violetGlow/40 selection:text-white">
+<body class="antialiased selection:bg-violetGlow/25 selection:text-plumDark">
 
-    <!-- Fullscreen Canvas: Bintang, Bintang Jatuh, Bokeh Ungu & Kembang Api -->
+    <!-- Fullscreen Canvas: Bintang Pastel, Bintang Jatuh, Bokeh Ungu & Kembang Api -->
     <canvas id="bg-canvas"></canvas>
 
     <!-- Floating Sound Toggle (Pojok Kanan Atas) -->
@@ -184,15 +180,15 @@
         id="sound-toggle"
         type="button"
         aria-label="Aktifkan atau matikan suara sparkle"
-        class="fixed top-4 right-4 z-30 glass-mini rounded-full px-3.5 py-2 flex items-center gap-2 text-xs text-lavenderSoft hover:text-white cursor-pointer"
+        class="fixed top-4 right-4 z-30 glass-mini rounded-full px-3.5 py-2 flex items-center gap-2 text-xs text-plumDark font-medium cursor-pointer"
     >
         <!-- Ikon Sound Off (Default) -->
-        <svg id="icon-sound-off" class="w-4 h-4 text-lavenderSoft/80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <svg id="icon-sound-off" class="w-4 h-4 text-plumMuted" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
             <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
         </svg>
         <!-- Ikon Sound On -->
-        <svg id="icon-sound-on" class="w-4 h-4 text-roseGold hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <svg id="icon-sound-on" class="w-4 h-4 text-violetGlow hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
         </svg>
@@ -200,61 +196,21 @@
     </button>
 
     <!-- Konten Utama -->
-    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-16 md:py-20 pointer-events-none">
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 pt-16 pb-20 md:py-24 pointer-events-none">
         
-        <!-- 1. HERO SECTION & LIVE COUNTDOWN -->
+        <!-- 1. HERO SECTION (Tanpa Badge & Tanpa Countdown) -->
         <section id="hero" class="w-full max-w-2xl text-center flex flex-col items-center pointer-events-auto">
-            <!-- Badge -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-lavender/30 backdrop-blur-md mb-6 shadow-lg shadow-purple-950/40">
-                <span class="w-2 h-2 rounded-full bg-roseGold animate-ping"></span>
-                <span class="text-xs sm:text-sm tracking-wide text-lavenderSoft font-medium">31 des 2026 · dari irham</span>
-            </div>
-
             <!-- Judul Utama -->
-            <h1 class="font-serif italic text-4xl sm:text-6xl font-bold tracking-tight text-warmWhite glow-text leading-tight mb-4 animate-float">
-                <span class="bg-gradient-to-r from-lavenderSoft via-white to-roseGold bg-clip-text text-transparent">
+            <h1 class="font-serif italic text-4xl sm:text-6xl font-bold tracking-tight glow-text leading-tight mb-5 animate-float">
+                <span class="bg-gradient-to-r from-[#6b21a8] via-[#9333ea] to-[#c084fc] bg-clip-text text-transparent">
                     selamat tahun baru 2027
                 </span>
             </h1>
 
             <!-- Subjudul -->
-            <p class="text-sm sm:text-base md:text-lg text-purple-100/85 font-light max-w-md sm:max-w-lg mx-auto leading-relaxed mb-8 glow-rose">
-                iseng bikin halaman kecil ini buat kamu. bacanya santai aja ya.
+            <p class="text-sm sm:text-base md:text-lg text-plumMuted font-normal max-w-md sm:max-w-lg mx-auto leading-relaxed mb-9">
+                ada pesan kecil nih buat kamu, baca pelan-pelan aja yaa.
             </p>
-
-            <!-- Live Countdown (WIB) -->
-            <div id="countdown-container" class="w-full max-w-md sm:max-w-lg mb-8">
-                <p id="countdown-label" class="text-xs sm:text-sm text-lavenderSoft/80 mb-3">bentar lagi 2027</p>
-                <div class="grid grid-cols-3 gap-2.5 sm:gap-4" id="countdown-grid">
-                    <!-- Kotak Hari hanya tampil jika > 0 -->
-                    <div id="days-box" class="hidden countdown-box rounded-2xl p-3 sm:p-4 flex flex-col items-center">
-                        <span id="days" class="font-serif text-2xl sm:text-4xl font-bold text-white">00</span>
-                        <span class="text-[10px] sm:text-xs tracking-wider text-lavenderSoft/80 mt-1">hari</span>
-                    </div>
-                    <div class="countdown-box rounded-2xl p-3 sm:p-4 flex flex-col items-center">
-                        <span id="hours" class="font-serif text-2xl sm:text-4xl font-bold text-white">00</span>
-                        <span class="text-[10px] sm:text-xs tracking-wider text-lavenderSoft/80 mt-1">jam</span>
-                    </div>
-                    <div class="countdown-box rounded-2xl p-3 sm:p-4 flex flex-col items-center">
-                        <span id="minutes" class="font-serif text-2xl sm:text-4xl font-bold text-white">00</span>
-                        <span class="text-[10px] sm:text-xs tracking-wider text-lavenderSoft/80 mt-1">menit</span>
-                    </div>
-                    <div class="countdown-box rounded-2xl p-3 sm:p-4 flex flex-col items-center">
-                        <span id="seconds" class="font-serif text-2xl sm:text-4xl font-bold text-roseGold">00</span>
-                        <span class="text-[10px] sm:text-xs tracking-wider text-lavenderSoft/80 mt-1">detik</span>
-                    </div>
-                </div>
-
-                <!-- Tampilan Perayaan Saat 00:00:00 WIB Tercapai -->
-                <div id="celebration-banner" class="hidden countdown-box rounded-2xl px-6 py-4 text-center border-roseGold/40">
-                    <p class="font-serif italic text-xl sm:text-2xl text-roseGold glow-rose">
-                        udah 2027 nih!
-                    </p>
-                    <p class="text-xs sm:text-sm text-purple-100/85 mt-1">
-                        selamat tahun baru ya.
-                    </p>
-                </div>
-            </div>
 
             <!-- Tombol CTA -->
             <button id="open-letter-btn" type="button" class="btn-magic text-white font-medium text-sm sm:text-base px-8 py-3.5 rounded-full flex items-center gap-2 cursor-pointer mb-4">
@@ -262,26 +218,26 @@
             </button>
 
             <!-- Teks Hint Interaksi -->
-            <p class="text-[11px] sm:text-xs text-lavenderSoft/65 mt-2">
+            <p class="text-[11px] sm:text-xs text-plumMuted/80 mt-2">
                 tap layar kalau mau nyalain kembang api
             </p>
         </section>
 
         <!-- 2. KARTU SURAT, 3. DOA 2027, 4. INTERAKSI LUCU -->
-        <section id="special-content" class="reveal-section w-full max-w-2xl mt-8 pointer-events-auto">
+        <section id="special-content" class="reveal-section w-full max-w-2xl mt-8 pb-8 pointer-events-auto">
             
             <!-- Kartu Surat Glassmorphism -->
             <article class="glass-card rounded-3xl p-6 sm:p-10 mb-10 relative overflow-hidden">
                 <!-- Glow sudut lembut -->
-                <div class="absolute -top-20 -right-20 w-52 h-52 bg-violetGlow/20 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-roseGold/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -top-20 -right-20 w-52 h-52 bg-[#c084fc]/25 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-[#f9a8d4]/25 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10">
-                    <div class="flex items-center justify-between border-b border-lavenderSoft/15 pb-4 mb-6">
-                        <h2 class="font-serif italic text-lavenderSoft text-xl sm:text-2xl font-medium">dikit aja kok</h2>
+                    <div class="flex items-center justify-between border-b border-lilacBorder/30 pb-4 mb-6">
+                        <h2 class="font-serif italic text-[#6b21a8] text-xl sm:text-2xl font-medium">dikit aja kok</h2>
                     </div>
 
-                    <div class="space-y-4 text-sm sm:text-base text-purple-50/90 leading-relaxed font-light">
+                    <div class="space-y-4 text-sm sm:text-base text-plumDark leading-relaxed font-normal">
                         <p class="letter-paragraph">
                             happy new year yaawww! makasihh banyakk udahh nemenin dann bikinn 2026 jadii lebihh berwarnaa buat akuu.
                         </p>
@@ -289,15 +245,15 @@
                             jujurr akuu selaluu senengg tiapp kitaa ngobroll atauu pas tauu kabarr kamuu lagii baikk. anggapp ajaa inii cuma sekadarr sapaan akhirr tahunn darii akuu, jadii nggakk perluu dibalass panjangg-panjangg juga gapapaa kokk.
                         </p>
                         <p class="letter-paragraph">
-                            buat dii 2027 nantii, satuu pesann darii akuu: jangann keseringann nge-pushh dirii sampaii kecapekann bangett yaa. ingett buat kasihh waktuu istirahatt buat dirii sendirii dii tengahh kesibukann kamuu. kapann punn lagii capekk atauu bosenn, kabarin ajaa yaa, akuu masihh dii sinii kokk cantikk🤍🤍.
+                            buat dii 2027 nantii, satuu pesann darii akuu: jangann keseringann nge-pushh dirii sampaii kecapekann bangett yaa. ingett buat kasihh waktuu istirahatt buat dirii sendirii dii tengahh kesibukann kamuu. kapann punn lagii capekk atauu bosenn, kabarin ajaa yaa, akuu masihh dii sinii kokk cantikk<span class="white-heart-shadow">🤍🤍</span>.
                         </p>
                         <p class="letter-paragraph">
-                            i love youu🤍🤍
+                            i love youu<span class="white-heart-shadow">🤍🤍</span>
                         </p>
                     </div>
 
-                    <div class="letter-paragraph mt-8 pt-6 border-t border-lavenderSoft/15">
-                        <p class="font-serif italic text-base sm:text-lg text-roseGold glow-rose">
+                    <div class="letter-paragraph mt-8 pt-6 border-t border-lilacBorder/30">
+                        <p class="font-serif italic text-base sm:text-lg text-[#7c3aed] font-medium">
                             — irham
                         </p>
                     </div>
@@ -306,7 +262,7 @@
 
             <!-- Bagian "semoga di 2027" -->
             <div class="text-center mb-6">
-                <h2 class="font-serif italic text-2xl sm:text-3xl font-bold text-warmWhite glow-text">
+                <h2 class="font-serif italic text-2xl sm:text-3xl font-bold text-[#6b21a8] glow-text">
                     semoga di 2027
                 </h2>
             </div>
@@ -314,25 +270,25 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
                 <!-- Doa 1 -->
                 <div class="glass-mini rounded-2xl p-5 flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-violetGlow/20 border border-lavender/30 flex items-center justify-center text-lg shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-[#d8b4fe]/45 border border-lilacBorder/35 flex items-center justify-center text-lg shrink-0">
                         ✨
                     </div>
                     <div>
-                        <h3 class="font-serif text-lg text-lavenderSoft font-medium mb-1">Stay Healthy &amp; Strong 🤍</h3>
-                        <p class="text-xs sm:text-sm text-purple-100/80 font-light leading-relaxed">
-                            doakuu semogaa kamuu sehatt selaluu, dijauhkann darii sakitt, dann selaluu kuatt jalaninn aktivitasmuu setiapp harii yaaaa. 
+                        <h3 class="font-serif text-lg text-[#6b21a8] font-medium mb-1">Stay Healthy &amp; Strong <span class="white-heart-shadow">🤍</span></h3>
+                        <p class="text-xs sm:text-sm text-plumDark/90 font-normal leading-relaxed">
+                            doakuu semogaa kamuu sehatt selaluu, dijauhkann darii sakitt, dann selaluu kuatt jalaninn aktivitasmuu setiapp harii yaaaa.
                         </p>
                     </div>
                 </div>
 
                 <!-- Doa 2 -->
                 <div class="glass-mini rounded-2xl p-5 flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-violetGlow/20 border border-lavender/30 flex items-center justify-center text-lg shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-[#d8b4fe]/45 border border-lilacBorder/35 flex items-center justify-center text-lg shrink-0">
                         🎯
                     </div>
                     <div>
-                        <h3 class="font-serif text-lg text-lavenderSoft font-medium mb-1">May All Your Wishes Come True</h3>
-                        <p class="text-xs sm:text-sm text-purple-100/80 font-light leading-relaxed">
+                        <h3 class="font-serif text-lg text-[#6b21a8] font-medium mb-1">May All Your Wishes Come True</h3>
+                        <p class="text-xs sm:text-sm text-plumDark/90 font-normal leading-relaxed">
                             semogaa semuaa yang kamuu inginkann dan impikann bisaa segera tercapaii.
                         </p>
                     </div>
@@ -340,12 +296,12 @@
 
                 <!-- Doa 3 -->
                 <div class="glass-mini rounded-2xl p-5 flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-violetGlow/20 border border-lavender/30 flex items-center justify-center text-lg shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-[#d8b4fe]/45 border border-lilacBorder/35 flex items-center justify-center text-lg shrink-0">
                         😄
                     </div>
                     <div>
-                        <h3 class="font-serif text-lg text-lavenderSoft font-medium mb-1">Keep Being Happy!</h3>
-                        <p class="text-xs sm:text-sm text-purple-100/80 font-light leading-relaxed">
+                        <h3 class="font-serif text-lg text-[#6b21a8] font-medium mb-1">Keep Being Happy!</h3>
+                        <p class="text-xs sm:text-sm text-plumDark/90 font-normal leading-relaxed">
                             semogaa kamuu selaluu happyy terus setiapp harii dann penuhh dengann kebahagiaann yawwww.
                         </p>
                     </div>
@@ -353,21 +309,21 @@
 
                 <!-- Doa 4 -->
                 <div class="glass-mini rounded-2xl p-5 flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-violetGlow/20 border border-lavender/30 flex items-center justify-center text-lg shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-[#d8b4fe]/45 border border-lilacBorder/35 flex items-center justify-center text-lg shrink-0">
                         💬
                     </div>
                     <div>
-                        <h3 class="font-serif text-lg text-lavenderSoft font-medium mb-1">Endless Talks with You</h3>
-                        <p class="text-xs sm:text-sm text-purple-100/80 font-light leading-relaxed">
+                        <h3 class="font-serif text-lg text-[#6b21a8] font-medium mb-1">Endless Talks with You</h3>
+                        <p class="text-xs sm:text-sm text-plumDark/90 font-normal leading-relaxed">
                             semogaa kitaa bisaa teruss ngobroll, salingg ceritaa apaa ajaa, dann nggakk pernahh bosen satuu samaa lainn yawwww, eheheheheh.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Interaksi Lucu di Bagian Bawah (Low-Pressure) -->
-            <div class="glass-card rounded-3xl p-6 sm:p-8 text-center mb-10">
-                <p class="text-sm sm:text-base text-purple-50/90 font-light mb-5">
+            <!-- Interaksi Lucu di Bagian Bawah -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+                <p class="text-sm sm:text-base text-plumDark font-normal mb-5">
                     udah selesai baca? pencet salah satu aja
                 </p>
 
@@ -375,36 +331,30 @@
                     <button id="btn-thanks" type="button" class="btn-magic text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer">
                         makasih irham
                     </button>
-                    <button id="btn-cute" type="button" class="glass-mini text-lavenderSoft hover:text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer">
+                    <button id="btn-cute" type="button" class="glass-mini text-plumDark hover:text-[#6b21a8] text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer">
                         lucu banget sih
                     </button>
-                    <button id="btn-cheer" type="button" class="glass-mini text-lavenderSoft hover:text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer">
+                    <button id="btn-cheer" type="button" class="glass-mini text-plumDark hover:text-[#6b21a8] text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer">
                         semangat 2027!
                     </button>
                 </div>
 
                 <!-- Teks Balasan Interaktif -->
-                <p id="reaction-reply" class="text-xs sm:text-sm text-roseGold min-h-[1.5rem] transition-opacity duration-500 opacity-0 mt-3 mb-5"></p>
+                <p id="reaction-reply" class="text-xs sm:text-sm text-[#7c3aed] font-medium min-h-[1.5rem] transition-opacity duration-500 opacity-0 mt-3 mb-5"></p>
 
                 <!-- Tombol Tambahan Nyalakan Kembang Api -->
-                <div class="pt-4 border-t border-lavenderSoft/15">
-                    <button id="burst-more-btn" type="button" class="glass-mini text-purple-100/90 hover:text-roseGold text-xs sm:text-sm px-5 py-2.5 rounded-full cursor-pointer inline-flex items-center gap-2">
+                <div class="pt-4 border-t border-lilacBorder/30">
+                    <button id="burst-more-btn" type="button" class="glass-mini text-plumDark hover:text-[#6b21a8] font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full cursor-pointer inline-flex items-center gap-2">
                         <span>nyalain kembang api lagi</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Footer Minimalis -->
-            <footer class="text-center pb-6">
-                <p class="text-xs text-lavenderSoft/55 font-light tracking-wide">
-                    dibikin pas malem tahun baru, buat kamu.
-                </p>
-            </footer>
         </section>
 
     </main>
 
-    <!-- SCRIPT: Web Audio Chime, Countdown WIB, Kanvas & Interaksi -->
+    <!-- SCRIPT: Web Audio Chime, Kanvas & Interaksi -->
     <script>
         /* =========================================
            1. WEB AUDIO API (Efek Sparkle / Chime Lembut)
@@ -478,64 +428,8 @@
         });
 
         /* =========================================
-           2. LIVE COUNTDOWN MENUJU 1 JANUARI 2027 WIB
-        ========================================= */
-        const targetDate = new Date('2027-01-01T00:00:00+07:00').getTime();
-
-        const daysBox = document.getElementById('days-box');
-        const daysEl = document.getElementById('days');
-        const hoursEl = document.getElementById('hours');
-        const minutesEl = document.getElementById('minutes');
-        const secondsEl = document.getElementById('seconds');
-        const countdownLabel = document.getElementById('countdown-label');
-        const countdownGrid = document.getElementById('countdown-grid');
-        const celebrationBanner = document.getElementById('celebration-banner');
-
-        let celebrationTriggered = false;
-
-        function updateCountdown() {
-            const now = Date.now();
-            const distance = targetDate - now;
-
-            if (distance <= 0) {
-                countdownLabel.classList.add('hidden');
-                countdownGrid.classList.add('hidden');
-                celebrationBanner.classList.remove('hidden');
-                if (!celebrationTriggered) {
-                    celebrationTriggered = true;
-                    grandSalvo(8);
-                    playSparkleChime([523.25, 659.25, 783.99, 1046.5, 1318.5]);
-                }
-                return;
-            }
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            if (days > 0) {
-                daysBox.classList.remove('hidden');
-                countdownGrid.classList.remove('grid-cols-3');
-                countdownGrid.classList.add('grid-cols-4');
-                daysEl.textContent = String(days).padStart(2, '0');
-            } else {
-                daysBox.classList.add('hidden');
-                countdownGrid.classList.remove('grid-cols-4');
-                countdownGrid.classList.add('grid-cols-3');
-            }
-
-            hoursEl.textContent = String(hours).padStart(2, '0');
-            minutesEl.textContent = String(minutes).padStart(2, '0');
-            secondsEl.textContent = String(seconds).padStart(2, '0');
-        }
-
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        /* =========================================
-           3. KANVAS: BINTANG, BINTANG JATUH, BOKEH,
-              KEMBANG API & PARTIKEL HATI
+           2. KANVAS: BINTANG PASTEL, BINTANG JATUH,
+              BOKEH UNGU MUDA, KEMBANG API & HATI
         ========================================= */
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
@@ -549,14 +443,14 @@
             initAmbientParticles();
         });
 
-        // Palet warna: ungu, lavender, rose gold, emas lembut, putih
+        // Palet warna kembang api yang kontras & manis di atas latar ungu muda
         const fireworkColors = [
-            '#9d4edd',
-            '#c77dff',
-            '#e0aaff',
-            '#f3c6cf',
-            '#fde68a',
-            '#faf5ff'
+            '#7c3aed', // ungu royal
+            '#a855f7', // orchid
+            '#c026d3', // magenta lembut
+            '#e05780', // dusty rose
+            '#d97706', // emas hangat
+            '#ffffff'  // sparkle putih lembut
         ];
 
         let stars = [];
@@ -569,17 +463,18 @@
         function initAmbientParticles() {
             stars = [];
             bokehs = [];
-            const starCount = Math.min(Math.floor((width * height) / 8500), 140);
+            const starCount = Math.min(Math.floor((width * height) / 9000), 120);
             const bokehCount = Math.min(Math.floor(width / 75), 16);
 
             for (let i = 0; i < starCount; i++) {
                 stars.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    radius: Math.random() * 1.45 + 0.35,
-                    alpha: Math.random() * 0.8 + 0.2,
-                    speed: Math.random() * 0.014 + 0.004,
-                    direction: Math.random() > 0.5 ? 1 : -1
+                    radius: Math.random() * 1.6 + 0.5,
+                    alpha: Math.random() * 0.65 + 0.25,
+                    speed: Math.random() * 0.012 + 0.004,
+                    direction: Math.random() > 0.5 ? 1 : -1,
+                    color: Math.random() > 0.4 ? '124, 58, 237' : '255, 255, 255'
                 });
             }
 
@@ -590,13 +485,13 @@
                     radius: Math.random() * 75 + 35,
                     vx: (Math.random() - 0.5) * 0.22,
                     vy: (Math.random() - 0.5) * 0.18 - 0.08,
-                    alpha: Math.random() * 0.085 + 0.03,
-                    color: Math.random() > 0.35 ? '157, 78, 221' : '243, 198, 207'
+                    alpha: Math.random() * 0.12 + 0.05,
+                    color: Math.random() > 0.4 ? '168, 85, 247' : '244, 114, 182'
                 });
             }
         }
 
-        // Bintang jatuh sesekali
+        // Bintang jatuh rose-violet sesekali
         function spawnShootingStar() {
             const startX = Math.random() * width * 0.8;
             const startY = Math.random() * height * 0.35;
@@ -606,7 +501,7 @@
                 len: Math.random() * 80 + 55,
                 vx: Math.random() * 5 + 6,
                 vy: Math.random() * 2.5 + 2.5,
-                alpha: 1
+                alpha: 0.9
             });
         }
 
@@ -623,7 +518,7 @@
                 this.alpha = 1;
                 this.decay = Math.random() * 0.014 + 0.009;
                 this.gravity = 0.05;
-                this.size = Math.random() * 2.3 + 0.9;
+                this.size = Math.random() * 2.5 + 1.0;
             }
 
             update() {
@@ -641,25 +536,23 @@
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fillStyle = this.color;
-                ctx.shadowBlur = 11;
-                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = this.color === '#ffffff' ? '#a855f7' : this.color;
                 ctx.fill();
                 ctx.restore();
             }
         }
 
-        // Partikel Hati Melayang (saat tombol "Bagus banget ✨" ditekan)
-        function spawnFloatingHearts(count = 16) {
-            const heartColors = ['#c77dff', '#e0aaff', '#f3c6cf', '#faf5ff'];
+        // Partikel Hati Melayang (saat tombol "lucu banget sih" ditekan)
+        function spawnFloatingHearts(count = 14) {
             for (let i = 0; i < count; i++) {
                 floatingHearts.push({
                     x: Math.random() * width * 0.7 + width * 0.15,
                     y: height - 60 + Math.random() * 40,
-                    size: Math.random() * 12 + 12,
+                    size: Math.random() * 12 + 14,
                     vy: -(Math.random() * 2.2 + 1.4),
                     vx: (Math.random() - 0.5) * 1.1,
-                    alpha: 1,
-                    color: heartColors[Math.floor(Math.random() * heartColors.length)]
+                    alpha: 1
                 });
             }
         }
@@ -681,7 +574,7 @@
                 y: height + 10,
                 targetY: targetY,
                 vy: -(Math.random() * 2.8 + 6.2),
-                color: fireworkColors[Math.floor(Math.random() * fireworkColors.length)]
+                color: fireworkColors[Math.floor(Math.random() * (fireworkColors.length - 1))]
             });
         }
 
@@ -703,7 +596,7 @@
         function animate() {
             ctx.clearRect(0, 0, width, height);
 
-            // 1. Bokeh Ungu
+            // 1. Bokeh Ungu Muda
             for (const b of bokehs) {
                 b.x += b.vx;
                 b.y += b.vy;
@@ -722,17 +615,17 @@
                 ctx.fill();
             }
 
-            // 2. Bintang Berkelip
+            // 2. Kilauan Bintang Kecil Pastel
             for (const s of stars) {
                 s.alpha += s.speed * s.direction;
-                if (s.alpha >= 1 || s.alpha <= 0.15) s.direction *= -1;
+                if (s.alpha >= 0.9 || s.alpha <= 0.18) s.direction *= -1;
                 ctx.beginPath();
                 ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(250, 245, 255, ${s.alpha})`;
+                ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
                 ctx.fill();
             }
 
-            // 3. Bintang Jatuh
+            // 3. Bintang Jatuh Rose-Violet
             for (let i = shootingStars.length - 1; i >= 0; i--) {
                 const st = shootingStars[i];
                 st.x += st.vx;
@@ -740,12 +633,12 @@
                 st.alpha -= 0.018;
 
                 const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.45);
-                grad.addColorStop(0, `rgba(243, 198, 207, ${st.alpha})`);
-                grad.addColorStop(1, 'rgba(243, 198, 207, 0)');
+                grad.addColorStop(0, `rgba(192, 38, 211, ${st.alpha})`);
+                grad.addColorStop(1, 'rgba(224, 87, 128, 0)');
 
                 ctx.save();
                 ctx.strokeStyle = grad;
-                ctx.lineWidth = 1.6;
+                ctx.lineWidth = 1.8;
                 ctx.beginPath();
                 ctx.moveTo(st.x, st.y);
                 ctx.lineTo(st.x - st.len, st.y - st.len * 0.45);
@@ -762,9 +655,9 @@
 
                 ctx.save();
                 ctx.beginPath();
-                ctx.arc(r.x, r.y, 2.3, 0, Math.PI * 2);
+                ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
                 ctx.fillStyle = r.color;
-                ctx.shadowBlur = 10;
+                ctx.shadowBlur = 8;
                 ctx.shadowColor = r.color;
                 ctx.fill();
                 ctx.restore();
@@ -793,7 +686,6 @@
                 ctx.save();
                 ctx.globalAlpha = Math.max(h.alpha, 0);
                 ctx.font = `${h.size}px serif`;
-                ctx.fillStyle = h.color;
                 ctx.fillText('💜', h.x, h.y);
                 ctx.restore();
 
@@ -816,7 +708,7 @@
                 if (document.visibilityState === 'visible') {
                     launchRocket();
                 }
-            }, celebrationTriggered ? 1600 : 2800);
+            }, 2800);
 
             // Bintang jatuh sesekali
             setInterval(() => {
@@ -827,7 +719,7 @@
         };
 
         /* =========================================
-           4. INTERAKSI SURAT & TOMBOL REAKSI LUCU
+           3. INTERAKSI SURAT & TOMBOL REAKSI LUCU
         ========================================= */
         const openBtn = document.getElementById('open-letter-btn');
         const specialContent = document.getElementById('special-content');
@@ -850,7 +742,7 @@
                 openBtn.innerHTML = '<span>tutup pesan</span>';
                 grandSalvo(6);
 
-                // Munculkan paragraf surat bertahap (fade-in lembut)
+                // Munculkan paragraf surat bertahap (stagger fade-in)
                 letterParagraphs.forEach((p, idx) => {
                     setTimeout(() => {
                         p.classList.add('show');
