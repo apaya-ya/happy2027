@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>buat kamu di 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        night1: '#090412',
+                        night2: '#150926',
+                        night3: '#24103e',
+                        violetGlow: '#9d4edd',
+                        lavender: '#c77dff',
+                        lavenderSoft: '#e0aaff',
+                        roseGold: '#f3c6cf',
+                        warmWhite: '#faf5ff',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base & Midnight Purple Gradient */
+        body {
+            background: radial-gradient(circle at 50% 0%, #180b2e 0%, #110722 52%, #090512 100%);
+            color: #faf5ff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Fullscreen Interactive Canvas */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: auto;
+        }
+
+        /* Glow Typography */
+        .glow-text {
+            text-shadow:
+                0 0 18px rgba(199, 125, 255, 0.55),
+                0 0 42px rgba(157, 78, 221, 0.35),
+                0 0 70px rgba(36, 16, 62, 0.4);
+        }
+
+        .glow-rose {
+            text-shadow: 0 0 16px rgba(243, 198, 207, 0.4);
+        }
+
+        /* Glassmorphism Styles */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(224, 170, 255, 0.24);
+            box-shadow:
+                0 20px 50px rgba(9, 4, 18, 0.65),
+                inset 0 0 24px rgba(157, 78, 221, 0.12);
+        }
+
+        .glass-mini {
+            background: rgba(255, 255, 255, 0.055);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(199, 125, 255, 0.2);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
+
+        .glass-mini:hover, .glass-mini:active {
+            transform: translateY(-4px);
+            border-color: rgba(243, 198, 207, 0.45);
+            box-shadow: 0 12px 30px rgba(157, 78, 221, 0.25);
+        }
+
+        /* Countdown Box */
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(199, 125, 255, 0.28);
+            box-shadow: 0 0 22px rgba(157, 78, 221, 0.18);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Primary CTA Button */
+        .btn-magic {
+            background: linear-gradient(135deg, #7b2cbf 0%, #9d4edd 52%, #c77dff 100%);
+            box-shadow:
+                0 0 26px rgba(157, 78, 221, 0.5),
+                inset 0 1px 1px rgba(255, 255, 255, 0.42);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-magic:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow:
+                0 0 38px rgba(199, 125, 255, 0.72),
+                0 0 16px rgba(243, 198, 207, 0.45);
+        }
+
+        .btn-magic:active {
+            transform: scale(0.97);
+        }
+
+        /* Reveal Animation for Letter Section */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(28px) scale(0.97);
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), max-height 1.2s ease;
+            pointer-events: none;
+        }
+
+        .reveal-section.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            max-height: 3000px;
+            pointer-events: auto;
+        }
+
+        /* Paragraph Stagger Fade-In */
+        .letter-paragraph {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .letter-paragraph.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090412;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7b2cbf;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-violetGlow/40 selection:text-white">
+
+    <!-- Fullscreen Canvas: Bintang, Bintang Jatuh, Bokeh Ungu & Kembang Api -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Floating Sound Toggle (Pojok Kanan Atas) -->
+    <button
+        id="sound-toggle"
+        type="button"
+        aria-label="Aktifkan atau matikan suara sparkle"
+        class="fixed top-4 right-4 z-30 glass-mini rounded-full px-3.5 py-2 flex items-center gap-2 text-xs text-lavenderSoft hover:text-white cursor-pointer"
+    >
+        <!-- Ikon Sound Off (Default) -->
+        <svg id="icon-sound-off" class="w-4 h-4 text-lavenderSoft/80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
+        </svg>
+        <!-- Ikon Sound On -->
+        <svg id="icon-sound-on" class="w-4 h-4 text-roseGold hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+        </svg>
+        <span id="sound-label" class="hidden sm:inline">suara: mati</span>
+    </button>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-16 md:py-20 pointer-events-none">
+        
+        <!-- 1. HERO SECTION & LIVE COUNTDOWN -->
+        <section id="hero" class="w-full max-w-2xl text-center flex flex-col items-center pointer-events-auto">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-lavender/30 backdrop-blur-md mb-6 shadow-lg shadow-purple-950/40">
+                <span class="w-2 h-2 rounded-full bg-roseGold animate-ping"></span>
+                <span class="text-xs sm:text-sm tracking-wide text-lavenderSoft font-medium">31 des 2026 · dari irham</span>
+            </div>
+
+            <!-- Judul Utama -->
+            <h1 class="font-serif italic text-4xl sm:text-6xl font-bold tracking-tight text-warmWhite glow-text leading-tight mb-4 animate-float">
+                <span class="bg-gradient-to-r from-lavenderSoft via-white to-roseGold bg-clip-text text-transparent">
+                    selamat tahun baru 2027
+                </span>
+            </h1>
+
+            <!-- Subjudul -->
+            <p class="text-sm sm:text-base md:text-lg text-purple-100/85 font-light max-w-md sm:max-w-lg mx-auto leading-relaxed mb-8 glow-rose">
+                iseng bikin halaman kecil ini buat kamu. bacanya santai aja ya.
+            </p>
+
+            <!-- Live Countdown (WIB) -->
+            <div id="countdown-container" class="w-full max-w-md sm:max-w-lg mb-8">
+                <p id="countdown-label" class="text-xs sm:text-sm text-lavenderSoft/80 mb-3">bentar lagi 2027</p>
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-4" id="countdown-grid">
+                    <!-- Kotak Hari hanya tampil jika > 0 -->
+                    <div id="days-box" class="hidden countdown-box rounded-2xl p-3 sm:p-4 flex flex-col items-center">
+                        <span id="days" class="font-serif text-2xl sm:text-4xl font-bold text-white">00</span>
+                        <span class="text-[10px] sm:text-xs tracking-wider text-lavenderSoft/80 mt-1">hari</span>
+                    </div>
+                    <div class="countdown-box rounded-2xl p-3 sm:p-4 flex flex-col items-center">
+                        <span id="hours" class="font-serif text-2xl sm:text-4xl font-bold text-white">00</span>
+                        <span class="text-[10px] sm:text-xs tracking-wider text-lavenderSoft/80 mt-1">jam</span>
+                    </div>
+                    <div class="countdown-box rounded-2xl p-3 sm:p-4 flex flex-col items-center">
+                        <span id="minutes" class="font-serif text-2xl sm:text-4xl font-bold text-white">00</span>
+                        <span class="text-[10px] sm:text-xs tracking-wider text-lavenderSoft/80 mt-1">menit</span>
+                    </div>
+                    <div class="countdown-box rounded-2xl p-3 sm:p-4 flex flex-col items-center">
+                        <span id="seconds" class="font-serif text-2xl sm:text-4xl font-bold text-roseGold">00</span>
+                        <span class="text-[10px] sm:text-xs tracking-wider text-lavenderSoft/80 mt-1">detik</span>
+                    </div>
+                </div>
+
+                <!-- Tampilan Perayaan Saat 00:00:00 WIB Tercapai -->
+                <div id="celebration-banner" class="hidden countdown-box rounded-2xl px-6 py-4 text-center border-roseGold/40">
+                    <p class="font-serif italic text-xl sm:text-2xl text-roseGold glow-rose">
+                        udah 2027 nih!
+                    </p>
+                    <p class="text-xs sm:text-sm text-purple-100/85 mt-1">
+                        selamat tahun baru ya.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tombol CTA -->
+            <button id="open-letter-btn" type="button" class="btn-magic text-white font-medium text-sm sm:text-base px-8 py-3.5 rounded-full flex items-center gap-2 cursor-pointer mb-4">
+                <span>buka pesannya</span>
+            </button>
+
+            <!-- Teks Hint Interaksi -->
+            <p class="text-[11px] sm:text-xs text-lavenderSoft/65 mt-2">
+                tap layar kalau mau nyalain kembang api
+            </p>
+        </section>
+
+        <!-- 2. KARTU SURAT, 3. DOA 2027, 4. INTERAKSI LUCU -->
+        <section id="special-content" class="reveal-section w-full max-w-2xl mt-8 pointer-events-auto">
+            
+            <!-- Kartu Surat Glassmorphism -->
+            <article class="glass-card rounded-3xl p-6 sm:p-10 mb-10 relative overflow-hidden">
+                <!-- Glow sudut lembut -->
+                <div class="absolute -top-20 -right-20 w-52 h-52 bg-violetGlow/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-roseGold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between border-b border-lavenderSoft/15 pb-4 mb-6">
+                        <h2 class="font-serif italic text-lavenderSoft text-xl sm:text-2xl font-medium">dikit aja kok</h2>
+                    </div>
+
+                    <div class="space-y-4 text-sm sm:text-base text-purple-50/90 leading-relaxed font-light">
+                        <p class="letter-paragraph">
+                            sebenernya agak bingung mau mulai dari mana, hehe. tapi mumpung udah mau ganti tahun, aku cuma mau bilang makasih udah bikin 2026 terasa lebih asik aja.
+                        </p>
+                        <p class="letter-paragraph">
+                            mungkin aku jarang ngomong langsung, tapi jujur seneng tiap bisa ngobrol atau sekadar lihat kabar kamu. nggak perlu dibalas panjang-panjang juga nggak apa-apa, aku cuma pengen kamu tau aja sih.
+                        </p>
+                        <p class="letter-paragraph">
+                            di 2027 nanti semoga semua yang lagi kamu usahain bisa lancar. sehat terus, jangan sering capek-capek banget, sama makin banyak hal yang bikin kamu seneng. kalau lagi bosen atau butuh temen ngobrol, aku masih di sini kok.
+                        </p>
+                        <p class="letter-paragraph">
+                            selamat tahun baru ya.
+                        </p>
+                    </div>
+
+                    <div class="letter-paragraph mt-8 pt-6 border-t border-lavenderSoft/15">
+                        <p class="font-serif italic text-base sm:text-lg text-roseGold glow-rose">
+                            — irham
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Bagian "semoga di 2027" -->
+            <div class="text-center mb-6">
+                <h2 class="font-serif italic text-2xl sm:text-3xl font-bold text-warmWhite glow-text">
+                    semoga di 2027
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                <!-- Doa 1 -->
+                <div class="glass-mini rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-violetGlow/20 border border-lavender/30 flex items-center justify-center text-lg shrink-0">
+                        😴
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg text-lavenderSoft font-medium mb-1">sehat &amp; cukup tidur</h3>
+                        <p class="text-xs sm:text-sm text-purple-100/80 font-light leading-relaxed">
+                            jangan kebanyakan begadang ya, apalagi kalau lagi numpuk tugas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Doa 2 -->
+                <div class="glass-mini rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-violetGlow/20 border border-lavender/30 flex items-center justify-center text-lg shrink-0">
+                        🎯
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg text-lavenderSoft font-medium mb-1">apa yang diincer kejadian</h3>
+                        <p class="text-xs sm:text-sm text-purple-100/80 font-light leading-relaxed">
+                            semua yang lagi kamu kejar tahun ini, semoga jalannya dilancarin.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Doa 3 -->
+                <div class="glass-mini rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-violetGlow/20 border border-lavender/30 flex items-center justify-center text-lg shrink-0">
+                        😄
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg text-lavenderSoft font-medium mb-1">lebih sering ketawa</h3>
+                        <p class="text-xs sm:text-sm text-purple-100/80 font-light leading-relaxed">
+                            semoga lebih banyak hari enaknya daripada hari yang bikin males.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Doa 4 -->
+                <div class="glass-mini rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-violetGlow/20 border border-lavender/30 flex items-center justify-center text-lg shrink-0">
+                        💬
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg text-lavenderSoft font-medium mb-1">masih bisa ngobrol</h3>
+                        <p class="text-xs sm:text-sm text-purple-100/80 font-light leading-relaxed">
+                            syukur-syukur tahun depan bisa ngobrol lebih sering lagi sih, hehe.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interaksi Lucu di Bagian Bawah (Low-Pressure) -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 text-center mb-10">
+                <p class="text-sm sm:text-base text-purple-50/90 font-light mb-5">
+                    udah selesai baca? pencet salah satu aja
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+                    <button id="btn-thanks" type="button" class="btn-magic text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer">
+                        makasih irham
+                    </button>
+                    <button id="btn-cute" type="button" class="glass-mini text-lavenderSoft hover:text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer">
+                        lucu banget sih
+                    </button>
+                    <button id="btn-cheer" type="button" class="glass-mini text-lavenderSoft hover:text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer">
+                        semangat 2027!
+                    </button>
+                </div>
+
+                <!-- Teks Balasan Interaktif -->
+                <p id="reaction-reply" class="text-xs sm:text-sm text-roseGold min-h-[1.5rem] transition-opacity duration-500 opacity-0 mt-3 mb-5"></p>
+
+                <!-- Tombol Tambahan Nyalakan Kembang Api -->
+                <div class="pt-4 border-t border-lavenderSoft/15">
+                    <button id="burst-more-btn" type="button" class="glass-mini text-purple-100/90 hover:text-roseGold text-xs sm:text-sm px-5 py-2.5 rounded-full cursor-pointer inline-flex items-center gap-2">
+                        <span>nyalain kembang api lagi</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer Minimalis -->
+            <footer class="text-center pb-6">
+                <p class="text-xs text-lavenderSoft/55 font-light tracking-wide">
+                    dibikin pas malem tahun baru, buat kamu.
+                </p>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- SCRIPT: Web Audio Chime, Countdown WIB, Kanvas & Interaksi -->
+    <script>
+        /* =========================================
+           1. WEB AUDIO API (Efek Sparkle / Chime Lembut)
+        ========================================= */
+        let soundEnabled = false;
+        let audioCtx = null;
+
+        const soundToggleBtn = document.getElementById('sound-toggle');
+        const iconSoundOff = document.getElementById('icon-sound-off');
+        const iconSoundOn = document.getElementById('icon-sound-on');
+        const soundLabel = document.getElementById('sound-label');
+
+        function ensureAudioCtx() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function updateSoundUI() {
+            if (soundEnabled) {
+                iconSoundOff.classList.add('hidden');
+                iconSoundOn.classList.remove('hidden');
+                soundLabel.textContent = 'suara: nyala';
+            } else {
+                iconSoundOn.classList.add('hidden');
+                iconSoundOff.classList.remove('hidden');
+                soundLabel.textContent = 'suara: mati';
+            }
+        }
+
+        function playSparkleChime(notes = [523.25, 659.25, 783.99, 1046.5]) {
+            if (!soundEnabled) return;
+            try {
+                ensureAudioCtx();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+                    gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.06, now + idx * 0.08 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.75);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.8);
+                });
+            } catch (err) {
+                // Abaikan jika browser memblokir audio
+            }
+        }
+
+        soundToggleBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            updateSoundUI();
+            if (soundEnabled) {
+                ensureAudioCtx();
+                playSparkleChime([659.25, 880, 1174.66]);
+            }
+        });
+
+        /* =========================================
+           2. LIVE COUNTDOWN MENUJU 1 JANUARI 2027 WIB
+        ========================================= */
+        const targetDate = new Date('2027-01-01T00:00:00+07:00').getTime();
+
+        const daysBox = document.getElementById('days-box');
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownLabel = document.getElementById('countdown-label');
+        const countdownGrid = document.getElementById('countdown-grid');
+        const celebrationBanner = document.getElementById('celebration-banner');
+
+        let celebrationTriggered = false;
+
+        function updateCountdown() {
+            const now = Date.now();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                countdownLabel.classList.add('hidden');
+                countdownGrid.classList.add('hidden');
+                celebrationBanner.classList.remove('hidden');
+                if (!celebrationTriggered) {
+                    celebrationTriggered = true;
+                    grandSalvo(8);
+                    playSparkleChime([523.25, 659.25, 783.99, 1046.5, 1318.5]);
+                }
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (days > 0) {
+                daysBox.classList.remove('hidden');
+                countdownGrid.classList.remove('grid-cols-3');
+                countdownGrid.classList.add('grid-cols-4');
+                daysEl.textContent = String(days).padStart(2, '0');
+            } else {
+                daysBox.classList.add('hidden');
+                countdownGrid.classList.remove('grid-cols-4');
+                countdownGrid.classList.add('grid-cols-3');
+            }
+
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* =========================================
+           3. KANVAS: BINTANG, BINTANG JATUH, BOKEH,
+              KEMBANG API & PARTIKEL HATI
+        ========================================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initAmbientParticles();
+        });
+
+        // Palet warna: ungu, lavender, rose gold, emas lembut, putih
+        const fireworkColors = [
+            '#9d4edd',
+            '#c77dff',
+            '#e0aaff',
+            '#f3c6cf',
+            '#fde68a',
+            '#faf5ff'
+        ];
+
+        let stars = [];
+        let bokehs = [];
+        let shootingStars = [];
+        let rockets = [];
+        let particles = [];
+        let floatingHearts = [];
+
+        function initAmbientParticles() {
+            stars = [];
+            bokehs = [];
+            const starCount = Math.min(Math.floor((width * height) / 8500), 140);
+            const bokehCount = Math.min(Math.floor(width / 75), 16);
+
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.45 + 0.35,
+                    alpha: Math.random() * 0.8 + 0.2,
+                    speed: Math.random() * 0.014 + 0.004,
+                    direction: Math.random() > 0.5 ? 1 : -1
+                });
+            }
+
+            for (let i = 0; i < bokehCount; i++) {
+                bokehs.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 75 + 35,
+                    vx: (Math.random() - 0.5) * 0.22,
+                    vy: (Math.random() - 0.5) * 0.18 - 0.08,
+                    alpha: Math.random() * 0.085 + 0.03,
+                    color: Math.random() > 0.35 ? '157, 78, 221' : '243, 198, 207'
+                });
+            }
+        }
+
+        // Bintang jatuh sesekali
+        function spawnShootingStar() {
+            const startX = Math.random() * width * 0.8;
+            const startY = Math.random() * height * 0.35;
+            shootingStars.push({
+                x: startX,
+                y: startY,
+                len: Math.random() * 80 + 55,
+                vx: Math.random() * 5 + 6,
+                vy: Math.random() * 2.5 + 2.5,
+                alpha: 1
+            });
+        }
+
+        // Partikel Ledakan Kembang Api
+        class Particle {
+            constructor(x, y, color, speedMultiplier = 1) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = (Math.random() * 4.4 + 1.1) * speedMultiplier;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.014 + 0.009;
+                this.gravity = 0.05;
+                this.size = Math.random() * 2.3 + 0.9;
+            }
+
+            update() {
+                this.vx *= 0.985;
+                this.vy *= 0.985;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(this.alpha, 0);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 11;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Partikel Hati Melayang (saat tombol "Bagus banget ✨" ditekan)
+        function spawnFloatingHearts(count = 16) {
+            const heartColors = ['#c77dff', '#e0aaff', '#f3c6cf', '#faf5ff'];
+            for (let i = 0; i < count; i++) {
+                floatingHearts.push({
+                    x: Math.random() * width * 0.7 + width * 0.15,
+                    y: height - 60 + Math.random() * 40,
+                    size: Math.random() * 12 + 12,
+                    vy: -(Math.random() * 2.2 + 1.4),
+                    vx: (Math.random() - 0.5) * 1.1,
+                    alpha: 1,
+                    color: heartColors[Math.floor(Math.random() * heartColors.length)]
+                });
+            }
+        }
+
+        function createExplosion(x, y, count = 58, power = 1) {
+            const primary = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+            const secondary = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+            for (let i = 0; i < count; i++) {
+                const color = Math.random() > 0.35 ? primary : secondary;
+                particles.push(new Particle(x, y, color, power));
+            }
+        }
+
+        function launchRocket() {
+            const targetX = Math.random() * (width * 0.8) + width * 0.1;
+            const targetY = Math.random() * (height * 0.42) + height * 0.12;
+            rockets.push({
+                x: targetX + (Math.random() - 0.5) * 50,
+                y: height + 10,
+                targetY: targetY,
+                vy: -(Math.random() * 2.8 + 6.2),
+                color: fireworkColors[Math.floor(Math.random() * fireworkColors.length)]
+            });
+        }
+
+        function grandSalvo(bursts = 5) {
+            for (let i = 0; i < bursts; i++) {
+                setTimeout(() => {
+                    const rx = Math.random() * (width * 0.72) + width * 0.14;
+                    const ry = Math.random() * (height * 0.42) + height * 0.12;
+                    createExplosion(rx, ry, 70, 1.12);
+                }, i * 240);
+            }
+        }
+
+        // Klik/tap di mana saja di kanvas untuk menyalakan kembang api
+        canvas.addEventListener('pointerdown', (e) => {
+            createExplosion(e.clientX, e.clientY, 62, 1.06);
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. Bokeh Ungu
+            for (const b of bokehs) {
+                b.x += b.vx;
+                b.y += b.vy;
+                if (b.x < -b.radius) b.x = width + b.radius;
+                if (b.x > width + b.radius) b.x = -b.radius;
+                if (b.y < -b.radius) b.y = height + b.radius;
+                if (b.y > height + b.radius) b.y = -b.radius;
+
+                const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.radius);
+                grad.addColorStop(0, `rgba(${b.color}, ${b.alpha})`);
+                grad.addColorStop(1, `rgba(${b.color}, 0)`);
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 2. Bintang Berkelip
+            for (const s of stars) {
+                s.alpha += s.speed * s.direction;
+                if (s.alpha >= 1 || s.alpha <= 0.15) s.direction *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(250, 245, 255, ${s.alpha})`;
+                ctx.fill();
+            }
+
+            // 3. Bintang Jatuh
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const st = shootingStars[i];
+                st.x += st.vx;
+                st.y += st.vy;
+                st.alpha -= 0.018;
+
+                const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.45);
+                grad.addColorStop(0, `rgba(243, 198, 207, ${st.alpha})`);
+                grad.addColorStop(1, 'rgba(243, 198, 207, 0)');
+
+                ctx.save();
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(st.x, st.y);
+                ctx.lineTo(st.x - st.len, st.y - st.len * 0.45);
+                ctx.stroke();
+                ctx.restore();
+
+                if (st.alpha <= 0) shootingStars.splice(i, 1);
+            }
+
+            // 4. Roket Kembang Api
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const r = rockets[i];
+                r.y += r.vy;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(r.x, r.y, 2.3, 0, Math.PI * 2);
+                ctx.fillStyle = r.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = r.color;
+                ctx.fill();
+                ctx.restore();
+
+                if (r.y <= r.targetY) {
+                    createExplosion(r.x, r.y, 58, 1);
+                    rockets.splice(i, 1);
+                }
+            }
+
+            // 5. Partikel Ledakan
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) particles.splice(i, 1);
+            }
+
+            // 6. Partikel Hati Melayang
+            for (let i = floatingHearts.length - 1; i >= 0; i--) {
+                const h = floatingHearts[i];
+                h.x += h.vx;
+                h.y += h.vy;
+                h.alpha -= 0.008;
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(h.alpha, 0);
+                ctx.font = `${h.size}px serif`;
+                ctx.fillStyle = h.color;
+                ctx.fillText('💜', h.x, h.y);
+                ctx.restore();
+
+                if (h.alpha <= 0) floatingHearts.splice(i, 1);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = () => {
+            initAmbientParticles();
+            animate();
+
+            // Kembang api pembuka
+            setTimeout(() => launchRocket(), 450);
+            setTimeout(() => launchRocket(), 1200);
+
+            // Kembang api otomatis
+            setInterval(() => {
+                if (document.visibilityState === 'visible') {
+                    launchRocket();
+                }
+            }, celebrationTriggered ? 1600 : 2800);
+
+            // Bintang jatuh sesekali
+            setInterval(() => {
+                if (document.visibilityState === 'visible' && Math.random() > 0.3) {
+                    spawnShootingStar();
+                }
+            }, 5200);
+        };
+
+        /* =========================================
+           4. INTERAKSI SURAT & TOMBOL REAKSI LUCU
+        ========================================= */
+        const openBtn = document.getElementById('open-letter-btn');
+        const specialContent = document.getElementById('special-content');
+        const letterParagraphs = document.querySelectorAll('.letter-paragraph');
+
+        const btnThanks = document.getElementById('btn-thanks');
+        const btnCute = document.getElementById('btn-cute');
+        const btnCheer = document.getElementById('btn-cheer');
+        const reactionReply = document.getElementById('reaction-reply');
+        const burstMoreBtn = document.getElementById('burst-more-btn');
+
+        let isLetterOpen = false;
+
+        openBtn.addEventListener('click', () => {
+            playSparkleChime([523.25, 659.25, 783.99, 1046.5]);
+
+            if (!isLetterOpen) {
+                isLetterOpen = true;
+                specialContent.classList.add('active');
+                openBtn.innerHTML = '<span>tutup pesan</span>';
+                grandSalvo(6);
+
+                // Munculkan paragraf surat bertahap (fade-in lembut)
+                letterParagraphs.forEach((p, idx) => {
+                    setTimeout(() => {
+                        p.classList.add('show');
+                    }, 350 + idx * 380);
+                });
+
+                setTimeout(() => {
+                    specialContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 260);
+            } else {
+                isLetterOpen = false;
+                specialContent.classList.remove('active');
+                openBtn.innerHTML = '<span>buka pesannya</span>';
+            }
+        });
+
+        function showReply(text) {
+            reactionReply.classList.remove('opacity-100');
+            reactionReply.classList.add('opacity-0');
+            setTimeout(() => {
+                reactionReply.textContent = text;
+                reactionReply.classList.remove('opacity-0');
+                reactionReply.classList.add('opacity-100');
+            }, 180);
+        }
+
+        btnThanks.addEventListener('click', () => {
+            playSparkleChime([587.33, 739.99, 880, 1174.66]);
+            grandSalvo(4);
+            showReply('sama-sama yaa, makasih udah mau baca sampai bawah.');
+        });
+
+        btnCute.addEventListener('click', () => {
+            playSparkleChime([523.25, 659.25, 783.99, 1046.5]);
+            grandSalvo(5);
+            spawnFloatingHearts(14);
+            showReply('hehe syukur deh kalau suka, berarti nggak sia-sia bikinnya.');
+        });
+
+        btnCheer.addEventListener('click', () => {
+            playSparkleChime([659.25, 783.99, 987.77, 1318.5]);
+            grandSalvo(5);
+            showReply('siap! kamu juga semangat terus ya di 2027.');
+        });
+
+        burstMoreBtn.addEventListener('click', () => {
+            playSparkleChime([659.25, 783.99, 987.77, 1318.5]);
+            grandSalvo(6);
+        });
+    </script>
+</body>
+</html>
